@@ -4,7 +4,7 @@ export const RegisterSchema = z.object({
   email: z.string().email(),
   password: z.string().min(8),
   accountType: z.enum(['PERMANENT', 'TEMPORARY']),
-  expiresAt: z.string().datetime().optional(),
+  expiresAt: z.coerce.date().optional(),
 });
 
 export const LoginSchema = z.object({
